@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA World Cup 2026 Standings</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #0ea5e9;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --qualify: #10b981;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .group-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            border: 1px solid #334155;
+            transition: transform 0.3s ease;
+        }
+
+        .group-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .group-header {
+            background-color: #0f172a;
+            padding: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-bottom: 2px solid var(--accent-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: #1e293b;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 10px 5px;
+            border-bottom: 1px solid #334155;
+        }
+
+        td {
+            padding: 12px 5px;
+            border-bottom: 1px solid #334155;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .text-left {
+            text-align: left;
+            padding-left: 10px;
+        }
+
+        .pos {
+            font-weight: bold;
+            width: 30px;
+        }
+
+        tr:nth-child(-n+2) .pos {
+            color: var(--qualify);
+        }
+
+        .pts {
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>FIFA World Cup 2026</h1>
+        <p>Live Group Stage Standings View</p>
+    </header>
+
+    <div class="container">
+        {% for group_data in data %}
+        <div class="group-card">
+            <div class="group-header">
+                <span>{{ group_data.group }}</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th class="pos">#</th>
+                        <th class="text-left">Team</th>
+                        <th>P</th>
+                        <th>W</th>
+                        <th>D</th>
+                        <th>L</th>
+                        <th>GD</th>
+                        <th class="pts">Pts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for team in group_data.teams %}
+                    <tr>
+                        <td class="pos">{{ team.pos }}</td>
+                        <td class="text-left">{{ team.name }}</td>
+                        <td>{{ team.p }}</td>
+                        <td>{{ team.w }}</td>
+                        <td>{{ team.d }}</td>
+                        <td>{{ team.l }}</td>
+                        <td>{{ team.gd }}</td>
+                        <td class="pts">{{ team.pts }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
